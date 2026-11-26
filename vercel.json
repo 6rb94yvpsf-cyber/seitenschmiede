@@ -1,0 +1,41 @@
+{
+  "buildCommand": "mkdir -p public/fonts && cp node_modules/@fontsource/inter/files/inter-latin-400-normal.woff2 node_modules/@fontsource/inter/files/inter-latin-500-normal.woff2 node_modules/@fontsource/inter/files/inter-latin-600-normal.woff2 node_modules/@fontsource/inter/files/inter-latin-700-normal.woff2 node_modules/@fontsource/fraunces/files/fraunces-latin-500-normal.woff2 node_modules/@fontsource/fraunces/files/fraunces-latin-600-normal.woff2 node_modules/@fontsource/barlow-condensed/files/barlow-condensed-latin-700-normal.woff2 public/fonts/",
+  "outputDirectory": "public",
+  "functions": {
+    "api/export.js": {
+      "includeFiles": "node_modules/@fontsource/{inter,fraunces,barlow-condensed}/files/*-latin-*-normal.woff2"
+    }
+  },
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "Content-Security-Policy",
+          "value": "frame-ancestors *"
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        }
+      ]
+    },
+    {
+      "source": "/fonts/(.*)",
+      "headers": [
+        {
+          "key": "Access-Control-Allow-Origin",
+          "value": "*"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    }
+  ]
+}

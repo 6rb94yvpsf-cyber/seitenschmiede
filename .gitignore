@@ -1,0 +1,5 @@
+node_modules/
+public/fonts/
+test/*.png
+test/*.html
+.vercel
