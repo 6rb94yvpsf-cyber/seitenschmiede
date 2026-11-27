@@ -2,6 +2,7 @@
 const { check, origin, fail, tooBig } = require('../lib/auth');
 const { render, sampleConfig } = require('../lib/template');
 const { buildConfig, themes } = require('../lib/themes');
+const profile = require('../lib/profile');
 
 module.exports = async (req, res) => {
   if (req.method !== 'POST') return fail(res, 405, 'Nur POST');
@@ -13,8 +14,9 @@ module.exports = async (req, res) => {
     if (typeof body.theme === 'string' && !body.config) {
       // Themen-Teaser für die Galerie: immer knapp + Wasserzeichen
       if (!themes.some(t => t.id === body.theme)) return fail(res, 404, 'Unbekanntes Thema.');
-      html = render(buildConfig(body.theme, {}), Object.assign({ watermark: true, teaser: true }, base));
-      isTeaserGallery = true;
+      const pr = profile.clean(body.profile);
+      html = render(pr ? buildConfig(body.theme, {}, { profile: pr }) : buildConfig(body.theme, {}), Object.assign({ watermark: true, teaser: true }, base));
+      isTeaserGallery = !pr; // nur reine Galerie-Teaser cachen
     } else if (body.config && typeof body.config === 'object') {
       const paid = !!check(body.token);
       html = render(body.config, Object.assign({ watermark: !paid, teaser: !paid }, base));

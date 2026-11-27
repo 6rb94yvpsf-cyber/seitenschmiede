@@ -32,6 +32,7 @@ try:
             assert pg.is_visible('#tmodal'), 'modal'
             pg.screenshot(path=f'{D}/th_{n}_modal.png')
             pg.click('#tmPick'); pg.wait_for_timeout(800)
+            if pg.is_visible('#check'): pg.click('#qzHost [data-x=back]'); pg.wait_for_timeout(300)  # Seiten-Check verlassen → Kauf ohne Fragebogen
             picked = pg.inner_text('#picked')
             pg.check('#cAgb'); pg.check('#cWid'); pg.click('#buyBtn')
             pg.wait_for_selector('#app:not([hidden])', timeout=15000); pg.wait_for_timeout(3000)

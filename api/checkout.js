@@ -1,5 +1,7 @@
 'use strict';
 const { stripe, origin, fail, tooBig } = require('../lib/auth');
+const { themes } = require('../lib/themes');
+const profile = require('../lib/profile');
 
 module.exports = async (req, res) => {
   if (req.method !== 'POST') return fail(res, 405, 'Nur POST');
@@ -8,6 +10,11 @@ module.exports = async (req, res) => {
   if (body.consent !== true) return fail(res, 400, 'Bitte bestätigen Sie AGB, Datenschutz und den Hinweis zum Widerrufsrecht.');
   try {
     const o = origin(req);
+    // Gewähltes Thema + Antworten in die Rückkehr-Adresse (im iframe ist localStorage vom Vollbild-Editor getrennt)
+    let extra = '';
+    if (typeof body.theme === 'string' && themes.some(t => t.id === body.theme)) extra += '&t=' + encodeURIComponent(body.theme);
+    const pr = profile.clean(body.profile);
+    if (pr) { const enc = profile.encode(pr); if (enc) extra += '&p=' + enc; }
     const cents = parseInt(process.env.PRICE_CENTS || '19900', 10);
     const form = {
       mode: 'payment',
@@ -18,7 +25,7 @@ module.exports = async (req, res) => {
       'line_items[0][price_data][product_data][name]': 'Website mit Seitenschmiede',
       'line_items[0][price_data][product_data][description]': 'Website-Editor mit Live-Vorschau und Export als HTML-Datei, 30 Tage Bearbeitungszugang',
       billing_address_collection: 'required',
-      success_url: o + '/?session_id={CHECKOUT_SESSION_ID}',
+      success_url: o + '/?session_id={CHECKOUT_SESSION_ID}' + extra,
       cancel_url: o + '/?abgebrochen=1',
       'metadata[produkt]': 'seitenschmiede',
       'metadata[zustimmung_widerruf]': 'ja',

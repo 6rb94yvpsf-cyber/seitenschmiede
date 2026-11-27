@@ -3,3 +3,4 @@ public/fonts/
 test/*.png
 test/*.html
 .vercel
+test/out_p/

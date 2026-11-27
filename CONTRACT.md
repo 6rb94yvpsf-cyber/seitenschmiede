@@ -92,3 +92,56 @@ opts.fonts für embed: { inter:{400,500,600,700}, heading:{family-css-name, weig
 ## API
 /api/preview akzeptiert zusätzlich {theme:"<id>", teaser:true} (ohne config) → render(buildConfig(id), {teaser:true, watermark:true}); und {config:"sample"}.
 /api/themes (GET) → { families:[{id,name}], categories:[{id,name,family,description}], themes:[{id,name,category,synonyms}] } (ohne Texte, klein, gecacht).
+
+---------------------------------------------------------------
+# NACHTRAG 2: Einstiegs-Fragebogen ("Seiten-Check") – verbindlich
+
+Grundsatz: Jede Frage verändert die Seite sichtbar (Abschnitt an/aus, Aufbau, Handlungsaufforderung, Ton). Vor dem Kauf nur Antippen (Mehrfachauswahl/Ja-Nein, keine Tipparbeit, ca. 2 Minuten); Details (Namen, Zeiten, Preise, Fotos) kommen nach dem Kauf im Editor – aber nur für die Bausteine, die der Fragebogen aktiviert hat.
+Ablauf: Thema (bestehende Suche) → 10 Kernfragen, max. 4 Folgefragen (nur wenn relevant) → personalisierte Teaser-Vorschau → Kauf.
+
+## Fragen (IDs fest) → Wirkung
+| # | id | Frage | Antworten | Wirkung |
+|---|---|---|---|---|
+| 1 | who | Wer steht hinter Ihrem Angebot? | Ich allein · Ein Team · Ein Verein/eine Initiative | solo → Über-uns als Person ("Ich"-Abschnitt mit Porträt), Team-Abschnitt aus; team → Team-Abschnitt; verein → Vorstand statt Team, "Mitglied werden"-Kachel |
+| 1a | staff | (wenn team) Wie viele Personen arbeiten mit? | 2–5 · 6–15 · 16–50 · über 50 | 2–15 → Teamkarten je Person (max. 12 Karten; Name, Rolle, Foto, Direktkontakt Telefon/E-Mail, optional vCard-Download); 16+ → Karten nur für Ansprechpartner (max. 6) + Satz "und rund N weitere Kolleginnen und Kollegen" |
+| 2 | hiring | Suchen Sie gerade Mitarbeitende oder Azubis? | Ja · Nein | Karriere-Abschnitt "Jobs" (Stellen mit Art: Vollzeit/Teilzeit/Minijob/Ausbildung, Text, Bewerbung per E-Mail) + Nav-Link + Ribbon-Hinweis; Datenschutz-Absatz Bewerbungen |
+| 3 | audience | Wer sind Ihre Kunden? | Privatkunden · Geschäftskunden · Beides | Ton und Handlungsaufforderung: b2c "Termin vereinbaren/Anrufen", b2b "Angebot anfordern/Projekt besprechen"; Leistungstexte bleiben, Hero-CTA-Beschriftung wechselt |
+| 4 | reach | Wo erbringen Sie Ihre Leistung? (Mehrfach) | In meinen Räumen · Beim Kunden vor Ort · Online/deutschlandweit | vorort → Öffnungszeiten + Anfahrt (Adresse groß, Link "Route planen" zu Google Maps nur als normaler Link, kein eingebettetes Kartenfenster); mobil → "Einsatzgebiet" (Orte-Chips); online → "Deutschlandweit"-Hinweis, kein Adressfokus |
+| 5 | goal | Was soll ein Besucher als Erstes tun? | Anrufen · Termin buchen · Anfrage schicken · Vorbeikommen · Online bestellen | Haupt-Button in Hero, Nav und Kontakt; termin/bestellen → Folgefrage 5a |
+| 5a | bookingTool | (wenn Termin/Bestellen) Nutzen Sie dafür schon ein Online-Tool? | Ja, ich habe einen Link · Nein | ja → Feld für externen Link (Doctolib, Calendly, Shop …) im Editor, Button verlinkt dorthin; nein → Button öffnet Kontaktformular mit Betreff "Terminwunsch"/"Bestellung" |
+| 6 | offer | Was bieten Sie vor allem an? | Dienstleistungen · Produkte · Speisen & Getränke · Kurse & Termine | Leistungsabschnitt-Variante: Leistungen (Kacheln), Produkte (Kacheln mit Bildplatz), Speisekarte (Gruppen mit Gericht/Beschreibung/Preis), Kursplan (Kurs/Tag/Uhrzeit) |
+| 7 | prices | Möchten Sie Preise zeigen? | Ja, eine Preisliste · Nur "ab"-Preise · Nein | Preisliste-Baustein (Gruppen, Position, Preis) bzw. "ab …"-Zeile an Leistungskacheln; Hinweis "Alle Preise inkl. MwSt." / Kleinunternehmer-Hinweis wählbar |
+| 8 | trust | Was zeichnet Sie aus? (Mehrfach, optional) | Jahre Erfahrung · Meister/Zertifikate · Echte Kundenstimmen · Referenzprojekte · Partner/Marken | Fakten-Leiste (nur selbst eingetragene Werte, z. B. "Seit 1999"), Qualifikationen-Liste, Kundenstimmen (Editor verlangt Bestätigung "echte Stimme mit Einverständnis"), Referenzen-Galerie, Partner als Textliste. Nichts davon wird erfunden – leer bleibt aus. |
+| 9 | photos | Haben Sie eigene Fotos? | Ja · Noch nicht | ja → Bildplätze: Hero-Bild, Galerie (max. 8), Teamfotos, Produktbilder (Upload im Editor, clientseitig verkleinert); nein → grafische Motive der Design-Familie (wie bisher) |
+| 10 | social | Wo sind Sie noch zu finden? (Mehrfach, optional) | Instagram · Facebook · LinkedIn · YouTube · TikTok · Google-Unternehmensprofil · Nirgends | Icon-Links im Footer + Kontakt (reine Links, keine eingebetteten Feeds → datenschutzfreundlich) |
+| 11 | emergency | (nur Kategorien Handwerk, Haustechnik, Auto, Schlüsseldienst-artige Themen, Pflege, Tierarzt) Bieten Sie einen Notdienst an? | Ja · Nein | Notdienst-Leiste oben mit eigener Telefonnummer (Pflichtfeld im Editor), roter Akzent nicht erzwingen |
+| 12 | languages | (optional, Mehrfach) Sprechen Sie mit Kunden auch andere Sprachen? | Englisch · Türkisch · Polnisch · Russisch · Arabisch · Weitere | Hinweis "Wir sprechen auch: …" mit Sprach-Chips in Kontakt/Über uns (Seite bleibt deutsch) |
+Anrede bleibt "Sie" (Starttexte sind darauf geschrieben); Du-Ton ist spätere Ausbaustufe.
+
+## config-Erweiterung (alle optional; render ignoriert Fehlendes)
+config.profile = { who, staff, hiring, audience, reach:[], goal, bookingTool, offer, prices, trust:[], photos, social:[], emergency, languages:[] }  (die Antwort-IDs aus der Tabelle als Strings: who: solo|team|verein; staff: s2_5|s6_15|s16_50|s50; audience: b2c|b2b|both; reach: vorort|mobil|online; goal: call|booking|request|visit|order; bookingTool: link|none; offer: services|products|menu|courses; prices: list|from|none; trust: years|certs|reviews|references|partners; photos: yes|no; social: instagram|facebook|linkedin|youtube|tiktok|google; emergency: yes|no; languages: en|tr|pl|ru|ar|other)
+Neue Abschnitte (Daten im Editor gepflegt):
+- person { name, role, text, photo } (who=solo)
+- team.members [ {name, role, photo, phone, email, vcard:bool} ≤12 ], team.moreCount (number)
+- jobs { enabled, title, intro, email, items:[ {title, kind: vollzeit|teilzeit|minijob|ausbildung|praktikum, text} ≤8 ] }
+- hours { enabled, rows:[ {days, time} ≤8 ], note }
+- area { enabled, title, text, places:[ ≤30 ] }
+- prices { enabled, title, note, vatNote: incl|kleinunternehmer|none, groups:[ {name, items:[ {name, desc, price} ≤30 ]} ≤8 ] }   (auch Speisekarte; Kursplan: items mit name=Kurs, desc="Mo 18:00–19:00", price optional)
+- facts { enabled, items:[ {value, label} ≤4 ] }, since (Jahr, ergibt automatisch Fakt "Seit 1999" wenn trust years)
+- certs { enabled, items:[ ≤12 Strings ] }
+- testimonials { enabled, confirmed:bool, items:[ {text, name, context} ≤6 ] }  – render zeigt nur wenn confirmed === true
+- references { enabled, items:[ {title, text, image} ≤8 ] }
+- partners { enabled, items:[ ≤16 Strings ] }
+- gallery { enabled, images:[ {src, alt} ≤8 ] }, hero.image (src), services.items[].image (optional, bei offer=products)
+- booking { url } (nur https://, sonst ignorieren; Button target=_blank rel=noopener)
+- social { instagram, facebook, linkedin, youtube, tiktok, google } (je https-URL, Host-Prüfung auf die jeweilige Plattform; google = g.page / maps.app.goo.gl / google.com)
+- emergency { enabled, phone, text }
+- languages (aus profile)
+Bilder: wie Logo nur data:image/(png|jpeg|webp);base64 (kein SVG für Fotos), Editor verkleinert auf max. 1600px (Hero) bzw. 900px (Galerie/Team) und JPEG/WebP-Qualität ~0.8; Gesamtgröße der config ≤ 2,3 MB (Editor warnt vorher). Teaser zeigt nie Kundenfotos außer dem Hero-Bild.
+Navigation/Reihenfolge: Hero → (Notdienst-Leiste oben) → Fakten-Leiste → Über uns/Person → Leistungen bzw. Produkte/Speisekarte/Kurse → Preise → Highlight → Referenzen → Galerie → Vorgehen → Kundenstimmen → Team → Jobs → Öffnungszeiten & Anfahrt / Einsatzgebiet → Kontakt → Footer (Social, Partner). Nav zeigt max. 6 Links (wichtigste nach Profil).
+Datenschutz-Generator ergänzt automatisch: Bewerbungen (wenn jobs), externe Links zu Buchungstool/Sozialen Netzwerken (Hinweis, dass erst beim Klick Daten übertragen werden), Fotos von Personen (Hinweis Einwilligung liegt beim Seitenbetreiber – nur als Editor-Hinweis, nicht auf der Seite).
+
+## Kauf-Übergabe
+POST /api/checkout {consent:true, theme:"<id>", profile:{…}} → Server validiert (Whitelist der IDs oben, sonst verwerfen) und hängt &t=<theme>&p=<base64url(JSON profile)> an die success_url (max. 600 Zeichen). Grund: im eingebetteten iframe ist localStorage vom späteren Vollbild-Editor getrennt. Editor liest t/p nach Rückkehr, entfernt sie aus der URL (replaceState).
+/api/preview akzeptiert {theme, profile, teaser:true} ohne Token → personalisierter Teaser (Hero-CTA, Notdienst-Leiste, Fakten-/Team-Andeutung) mit Platzhalterinhalten aus dem Thema.
+buildConfig(themeId, base, {profile}) aktiviert die Bausteine passend zum Profil und füllt sinnvolle, nicht erfundene Startwerte (z. B. Öffnungszeiten-Zeilen leer mit Platzhalter, Jobs mit Beispielstelle "Mitarbeiter/in (m/w/d)" aus dem Thema, Teamkarten-Anzahl passend zu staff: 3 bei 2–5, 4 bei 6–15, 3 Ansprechpartner bei 16+).
