@@ -1,5 +1,5 @@
 {
-  "buildCommand": "mkdir -p public/fonts && cp node_modules/@fontsource/inter/files/inter-latin-400-normal.woff2 node_modules/@fontsource/inter/files/inter-latin-500-normal.woff2 node_modules/@fontsource/inter/files/inter-latin-600-normal.woff2 node_modules/@fontsource/inter/files/inter-latin-700-normal.woff2 node_modules/@fontsource/fraunces/files/fraunces-latin-500-normal.woff2 node_modules/@fontsource/fraunces/files/fraunces-latin-600-normal.woff2 node_modules/@fontsource/barlow-condensed/files/barlow-condensed-latin-700-normal.woff2 public/fonts/",
+  "buildCommand": "sh scripts/copy-fonts.sh",
   "outputDirectory": "public",
   "functions": {
     "api/export.js": {
